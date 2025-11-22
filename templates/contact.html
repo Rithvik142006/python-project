@@ -1,0 +1,284 @@
+{% extends "base.html" %}
+
+{% block body %}
+
+<!-- Hero/Header Section with the same style as the About page -->
+<header class="about-hero">
+    <div class="container text-center">
+        <h1 class="animate-hero-text">Get In Touch</h1>
+        <p class="animate-hero-text">We'd love to hear from you! Have questions, feedback, or want to collaborate on a greener future?</p>
+    </div>
+</header>
+
+<!-- Main Contact Section with Form and Info -->
+<section id="contact-section" class="section-padding">
+    <div class="container contact-grid">
+        <!-- Left Column: Contact Form -->
+        <div class="contact-card animate-on-scroll">
+            <h2 class="section-subtitle">Send Us a Message</h2>
+            <form class="contact-form">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Your Email" required>
+                </div>
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" placeholder="Subject of your message" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+                </div>
+                <button type="submit" class="btn primary-btn">Send Message</button>
+            </form>
+        </div>
+        
+        <!-- Right Column: Contact Details -->
+        <div class="contact-info animate-on-scroll">
+            <h2 class="section-subtitle">Contact Details</h2>
+            <div class="info-item">
+                <div class="icon-box">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin"><path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 7 8 11.7z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div>
+                    <h4>Our Location</h4>
+                    <p>123 Eco-Tech Avenue, Green City, 45678</p>
+                </div>
+            </div>
+            <div class="info-item">
+                <div class="icon-box">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                </div>
+                <div>
+                    <h4>Email Us</h4>
+                    <p><a href="mailto:info@wastesense.ai">info@wastesense.ai</a></p>
+                </div>
+            </div>
+            <div class="info-item">
+                <div class="icon-box">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone"><path d="M22 16.92v3a2 2 0 0 1-2.18 2.02 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </div>
+                <div>
+                    <h4>Call Us</h4>
+                    <p>+1 (555) 123-4567</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CSS for this page -->
+<style>
+/* Page-specific hero section, matching about.html */
+.about-hero {
+    background: linear-gradient(135deg, #1abc9c, #16a085);
+    color: white;
+    padding: 120px 0 80px;
+    text-align: center;
+}
+.about-hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 0.5rem;
+    color: white;
+}
+.about-hero p {
+    font-size: 1.25rem;
+    max-width: 700px;
+    margin: 0 auto;
+    opacity: 0.9;
+}
+
+/* Common Section Styles */
+.section-padding {
+    padding: 6rem 0;
+}
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 4rem;
+    position: relative;
+}
+.section-title::after, .section-subtitle::after {
+    content: '';
+    width: 60px;
+    height: 4px;
+    background-color: var(--primary-color);
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: -15px;
+    border-radius: 2px;
+}
+.section-subtitle {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    position: relative;
+    padding-bottom: 25px;
+}
+.section-subtitle::after {
+    left: 0;
+    transform: none;
+}
+
+/* Contact Grid Layout */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+}
+@media (min-width: 992px) {
+    .contact-grid {
+        grid-template-columns: 2fr 1.2fr;
+        align-items: flex-start;
+    }
+}
+
+/* Contact Card (Form) */
+.contact-card {
+    background: var(--white);
+    padding: 3rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+.contact-card .section-subtitle {
+    margin-bottom: 2rem;
+}
+
+/* Form Styling */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #444;
+}
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.2);
+}
+
+/* Contact Info Section */
+.contact-info {
+    padding: 3rem;
+    border-radius: 16px;
+    background: var(--light-bg-color);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+}
+.contact-info .section-subtitle {
+    margin-bottom: 2rem;
+}
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+.info-item:last-child {
+    margin-bottom: 0;
+}
+.info-item .icon-box {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    color: var(--white);
+    flex-shrink: 0;
+}
+.info-item h4 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--secondary-color);
+}
+.info-item p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #666;
+}
+.info-item a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+.info-item a:hover {
+    text-decoration: underline;
+}
+
+/* Animations (consistent with previous designs) */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.animate-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.animate-hero-text {
+    animation: fadeInUp 0.8s ease-out forwards;
+    opacity: 0;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+
+<!-- JavaScript for scroll-based animations -->
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        // Observer for scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.animate-on-scroll').forEach(element => {
+            observer.observe(element);
+        });
+
+        // Hero text animation
+        const heroTextElements = document.querySelectorAll('.animate-hero-text');
+        if (heroTextElements.length > 0) {
+            heroTextElements.forEach((el, index) => {
+                el.style.animationDelay = `${index * 0.2}s`;
+                el.classList.add('animate-fadeInUp');
+            });
+        }
+    });
+</script>
+
+{% endblock body %}

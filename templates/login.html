@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WasteSense AI - Login</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- External CSS -->
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        /* Additional styles for social login buttons */
+        .social-login-buttons {
+            margin-top: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 20px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none; /* Ensure it looks like a button, not a link */
+            color: var(--dark-color); /* Default text color */
+            font-weight: 500;
+        }
+
+        .social-btn:hover {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .social-btn .icon {
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+
+        /* Specific styles for Google and LinkedIn buttons */
+        .social-btn.google {
+            background-color: #DB4437; /* Google Red */
+            color: var(--white-color);
+            border-color: #DB4437;
+        }
+        .social-btn.google:hover {
+            background-color: #c2382e;
+            border-color: #c2382e;
+        }
+
+        .social-btn.linkedin {
+            background-color: #0077B5; /* LinkedIn Blue */
+            color: var(--white-color);
+            border-color: #0077B5;
+        }
+        .social-btn.linkedin:hover {
+            background-color: #00669c;
+            border-color: #00669c;
+        }
+
+        .or-separator {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 25px 0;
+            color: var(--text-color);
+        }
+
+        .or-separator::before,
+        .or-separator::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .or-separator:not(:empty)::before {
+            margin-right: .25em;
+        }
+
+        .or-separator:not(:empty)::after {
+            margin-left: .25em;
+        }
+    </style>
+</head>
+<body>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <script>
+      {% for category, message in messages %}
+        Swal.fire({
+          icon: "{{ 'success' if category == 'success' else 'error' if category == 'danger' else 'info' if category == 'info' else 'warning' }}",
+          title: "{{ message }}",
+          showConfirmButton: false,
+          timer: 2000
+        });
+      {% endfor %}
+    </script>
+  {% endif %}
+{% endwith %}
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <h1>Waste<span class="logo-part">Sense</span> AI</h1>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/methodology">Methodology</a></li>
+                <li><a href="/predict">Predict</a></li>
+                <li><a href="/contact">Contact</a></li>
+                <li><a href="/login">Login</a></li>
+                <li><a href="/register">Register</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Login Section -->
+    <section id="login-section" class="section-padding">
+        <div class="container">
+            <h2 class="fade-in-on-scroll">Welcome Back!</h2>
+            <div class="auth-form-container slide-in-left-on-scroll">
+                <form class="auth-form" method="post" action="/login">
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" placeholder="Enter your email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" placeholder="Enter your password" name="password" required>
+                    </div>
+                    <button type="submit" class="btn">Login</button>
+                    <p class="form-link">Don't have an account? <a href="/register">Register here</a></p>
+                </form>
+
+              
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Waste<span class="logo-part">Sense</span> AI. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- External JavaScript -->
+    <script src="/static/script.js"></script>
+</body>
+</html>

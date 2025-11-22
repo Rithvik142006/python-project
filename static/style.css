@@ -1,0 +1,525 @@
+/* --- CSS STYLES START HERE --- */
+
+/* General Variables for easy theme changes */
+:root {
+    --primary-color: #008CBA; /* A clean blue, often associated with water, clean energy, or technology */
+    --secondary-color: #4CAF50; /* A classic green for recycling/nature */
+    --dark-color: #333; /* Dark grey for text and deep backgrounds */
+    --light-color: #f4f4f4; /* Light grey for section backgrounds */
+    --white-color: #fff; /* Pure white */
+    --text-color: #555; /* Medium grey for body text */
+    --transition-speed: 0.3s; /* Standard duration for transitions */
+}
+
+/* Base Styles: Resets and global typography */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Ensures consistent box model across all elements */
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--white-color);
+    display: flex; /* Enables sticky footer by making body a flex container */
+    flex-direction: column;
+    min-height: 100vh; /* Ensures body takes at least full viewport height */
+    overflow-x: hidden; /* Prevents horizontal scroll from animations */
+}
+
+/* Reusable container for content width and centering */
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 20px; /* Horizontal padding for smaller screens */
+}
+
+/* --- Navbar Styles --- */
+.navbar {
+    background: var(--dark-color);
+    color: var(--white-color);
+    padding: 1rem 0;
+    position: sticky; /* Keeps navbar visible at the top during scroll */
+    top: 0;
+    z-index: 1000; /* Ensures navbar is on top of other content */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2); /* Subtle shadow for depth */
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar h1 {
+    font-size: 1.8rem;
+    color: var(--white-color);
+}
+
+.navbar h1 .logo-part {
+    color: var(--primary-color); /* Highlights a specific part of the logo */
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex; /* Arranges navigation items horizontally */
+}
+
+.navbar ul li {
+    margin-left: 20px;
+}
+
+.navbar ul li a {
+    color: var(--white-color);
+    text-decoration: none;
+    font-weight: 400;
+    transition: color var(--transition-speed), transform var(--transition-speed);
+}
+
+.navbar ul li a:hover {
+    color: var(--primary-color);
+    transform: translateY(-3px); /* Subtle lift on hover */
+}
+
+/* --- General Button Style --- */
+.btn {
+    display: inline-block;
+    background: var(--primary-color);
+    color: var(--white-color);
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background var(--transition-speed), transform var(--transition-speed);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    border: none; /* Ensure buttons don't have default borders */
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: var(--secondary-color);
+    transform: scale(1.05); /* Slightly enlarges button on hover */
+}
+
+/* --- Shared Section Styling --- */
+.section-padding {
+    padding: 80px 0;
+    text-align: center;
+    flex-grow: 1; /* Allows sections to take available space pushing footer down */
+}
+
+.section-padding.bg-light {
+    background-color: var(--light-color);
+}
+
+.section-padding h2 {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    color: var(--dark-color);
+}
+
+/* --- Hero Section (Homepage Specific) --- */
+.hero {
+    height: 80vh; /* Takes up 80% of viewport height */
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://source.unsplash.com/1600x900/?recycling,waste-sorting,sustainable-city') no-repeat center center/cover;
+    color: var(--white-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    animation: fadeIn 1.5s ease-out; /* Initial fade-in for the whole section */
+}
+
+.hero-content h2 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    opacity: 0; /* Hidden initially for animation */
+    animation: slideInFromTop 1s ease-out forwards; /* Animates on page load */
+}
+
+.hero-content p {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    opacity: 0; /* Hidden initially for animation */
+    animation: slideInFromBottom 1s ease-out forwards; /* Animates on page load */
+    animation-delay: 0.3s; /* Staggered animation */
+}
+
+.hero-content .btn {
+    opacity: 0; /* Hidden initially for animation */
+    animation: scaleIn 1s ease-out forwards; /* Animates on page load */
+    animation-delay: 0.6s; /* Staggered animation */
+}
+
+/* --- Shared Text Content Block (used in About, Methodology, Predict, Contact) --- */
+.text-content {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: left; /* Default text alignment for paragraphs */
+}
+
+.text-content h3 {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    color: var(--primary-color);
+}
+
+.text-content p {
+    margin-bottom: 15px;
+}
+
+/* --- Shared Image Section (used in About & Methodology intros) --- */
+.image-section {
+    margin-top: 40px;
+    border-radius: 10px;
+    overflow: hidden; /* Ensures image corners are rounded */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1); /* Soft shadow for depth */
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.image-section img {
+    width: 100%;
+    display: block;
+    transition: transform 0.5s ease; /* Smooth transition for hover effect */
+}
+
+.image-section img:hover {
+    transform: scale(1.05); /* Gentle zoom on hover */
+}
+
+/* --- Shared Steps Grid Layout (used in Home, About, Methodology) --- */
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Responsive columns */
+    gap: 30px; /* Space between grid items */
+    max-width: 1000px;
+    margin: 0 auto; /* Center the grid */
+}
+
+.step-item {
+    background: var(--white-color);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.step-item:hover {
+    transform: translateY(-10px); /* Lifts the card on hover */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15); /* More pronounced shadow on hover */
+}
+
+.step-item .icon {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.step-item h3 {
+    font-size: 1.5rem;
+    color: var(--dark-color);
+    margin-bottom: 10px;
+}
+
+/* --- Call to Action Section (Homepage Specific) --- */
+.cta-section {
+    background: var(--primary-color);
+    color: var(--white-color);
+    text-align: center;
+    padding: 80px 0;
+    /* Animations on scroll handled by script.js */
+}
+
+.cta-section h2 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.cta-section p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+
+.cta-section .btn {
+    background: var(--white-color);
+    color: var(--primary-color);
+}
+
+.cta-section .btn:hover {
+    background: var(--dark-color);
+    color: var(--white-color);
+    transform: scale(1.1); /* Slightly larger scale for CTA button */
+}
+
+/* --- Contact / Auth Form Styles --- */
+.contact-form,
+.auth-form-container {
+    background: var(--white-color);
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    width: 100%;
+    max-width: 500px; /* Slightly narrower for forms */
+    text-align: left;
+    margin: 0 auto;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+    color: var(--dark-color);
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="password"],
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="email"]:focus,
+.form-group input[type="password"]:focus,
+.form-group textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 140, 186, 0.2); /* Subtle focus ring */
+    outline: none; /* Remove default outline */
+}
+
+.form-group textarea {
+    resize: vertical; /* Allows vertical resizing */
+    min-height: 120px;
+}
+
+.auth-form .btn {
+    margin-top: 15px;
+}
+
+.form-link {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.9rem;
+}
+
+.form-link a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.form-link a:hover {
+    text-decoration: underline;
+}
+
+/* --- NEW: Styles for social login buttons --- */
+.social-login-buttons {
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.social-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    text-decoration: none; /* Ensure it looks like a button, not a link */
+    color: var(--dark-color); /* Default text color */
+    font-weight: 500;
+}
+
+.social-btn:hover {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.social-btn .icon {
+    margin-right: 10px;
+    font-size: 1.2em;
+}
+
+/* Specific styles for Google and LinkedIn buttons */
+.social-btn.google {
+    background-color: #DB4437; /* Google Red */
+    color: var(--white-color);
+    border-color: #DB4437;
+}
+.social-btn.google:hover {
+    background-color: #c2382e;
+    border-color: #c2382e;
+}
+
+.social-btn.linkedin {
+    background-color: #0077B5; /* LinkedIn Blue */
+    color: var(--white-color);
+    border-color: #0077B5;
+}
+.social-btn.linkedin:hover {
+    background-color: #00669c;
+    border-color: #00669c;
+}
+
+.or-separator {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 25px 0;
+    color: var(--text-color);
+}
+
+.or-separator::before,
+.or-separator::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid #ddd;
+}
+
+.or-separator:not(:empty)::before {
+    margin-right: .25em;
+}
+
+.or-separator:not(:empty)::after {
+    margin-left: .25em;
+}
+/* --- END NEW: Styles for social login buttons --- */
+
+
+/* --- Keyframe Animations (for initial page load or specific effects) --- */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideInFromTop {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slideInFromBottom {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes scaleIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+
+/* --- Intersection Observer Animation Classes (Applied by JavaScript on scroll) --- */
+/* These classes define the initial hidden states and the smooth transition */
+.fade-in-on-scroll {
+    opacity: 0;
+    transition: opacity 1s ease-out, transform 1s ease-out;
+    transform: translateY(20px); /* Starts slightly below its final position */
+}
+
+.fade-in-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0); /* Moves to final position */
+}
+
+.slide-in-left-on-scroll {
+    opacity: 0;
+    transform: translateX(-50px); /* Starts off to the left */
+    transition: opacity 1s ease-out, transform 1s ease-out;
+}
+
+.slide-in-left-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateX(0); /* Slides into final position */
+}
+
+.slide-in-right-on-scroll {
+    opacity: 0;
+    transform: translateX(50px); /* Starts off to the right */
+    transition: opacity 1s ease-out, transform 1s ease-out;
+}
+
+.slide-in-right-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateX(0); /* Slides into final position */
+}
+
+.pop-in-on-scroll {
+    opacity: 0;
+    transform: scale(0.9); /* Starts slightly scaled down */
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.pop-in-on-scroll.is-visible {
+    opacity: 1;
+    transform: scale(1); /* Pops into final scale */
+}
+
+
+/* --- Media Queries for Responsiveness --- */
+@media (max-width: 768px) {
+    .navbar .container {
+        flex-direction: column; /* Stacks nav items vertically on smaller screens */
+        text-align: center;
+    }
+
+    .navbar ul {
+        margin-top: 15px;
+        flex-direction: column;
+    }
+
+    .navbar ul li {
+        margin: 10px 0; /* Adds vertical space between nav items */
+    }
+
+    .hero-content h2 {
+        font-size: 2.5rem;
+    }
+
+    .hero-content p {
+        font-size: 1.2rem;
+    }
+
+    .section-padding {
+        padding: 60px 0; /* Reduce padding on smaller screens */
+    }
+
+    .section-padding h2 {
+        font-size: 2rem;
+    }
+
+    .cta-section h2 {
+        font-size: 2.5rem;
+    }
+
+    /* Adjust text alignment for blocks that might become too wide */
+    .text-content,
+    .image-section,
+    .contact-form,
+    .auth-form-container {
+        text-align: center; /* Center align content for better mobile display */
+    }
+
+    /* Stack grid items into a single column on small screens */
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- CSS STYLES END HERE --- */

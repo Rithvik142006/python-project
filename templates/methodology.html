@@ -1,0 +1,257 @@
+{% extends "base.html" %}
+
+{% block body %}
+
+<!-- Hero/Header Section, now with the same style as the About page -->
+<header class="about-hero">
+    <div class="container text-center">
+        <h1 class="animate-hero-text">Our Advanced Classification Methodology</h1>
+        <p class="animate-hero-text">A detailed look at the AI pipeline that powers our waste sorting solution.</p>
+    </div>
+</header>
+
+<!-- Intro Section - Two-Column Layout -->
+<section id="methodology-intro" class="section-padding">
+    <div class="container content-wrapper">
+        <div class="text-content">
+            <h2 class="section-subtitle animate-on-scroll">A Sophisticated AI Pipeline</h2>
+            <p class="animate-on-scroll">The WasteSense AI classifier is built upon a <strong>sophisticated machine learning pipeline</strong> designed for high accuracy and robust performance. Our methodology covers everything from meticulous data collection to continuous model improvement, ensuring a reliable and scalable waste identification service.</p>
+            <p class="animate-on-scroll">We leverage cutting-edge techniques in computer vision to accurately distinguish between various recyclable and non-recyclable materials.</p>
+        </div>
+        <div class="image-section">
+            <img src="/static/ChatGPT Image Jul 22, 2025, 12_01_32 AM.png" alt="AI methodology diagram" class="animate-on-scroll">
+        </div>
+    </div>
+</section>
+
+<!-- Detailed Steps Section - Grid Layout -->
+<section id="steps-detailed" class="section-padding bg-light-bg">
+    <div class="container">
+        <h2 class="section-title animate-on-scroll">The Technical Process Behind WasteSense AI</h2>
+        <div class="steps-grid">
+            <div class="step-card animate-on-scroll">
+                <div class="icon">
+                    <img src="https://img.icons8.com/plasticine/100/000000/camera.png" alt="Camera Icon"/>
+                </div>
+                <h3>1. Diverse Data Collection</h3>
+                <p>We gather vast datasets of waste images, categorized across numerous material types (plastics, paper, glass, metal, organic, e-waste, etc.), ensuring varied lighting, angles, and conditions for comprehensive learning.</p>
+            </div>
+            <div class="step-card animate-on-scroll">
+                <div class="icon">
+                    <img src="https://img.icons8.com/external-flatart-icons-lineal-color-flatarticons/64/000000/external-settings-user-interface-flatart-icons-lineal-color-flatarticons.png" alt="Settings Icon"/>
+                </div>
+                <h3>2. Image Preprocessing & Augmentation</h3>
+                <p>Raw images are cleaned, normalized, and augmented (rotated, scaled, brightened) to increase data diversity and make our model robust to real-world variations.</p>
+            </div>
+            <div class="step-card animate-on-scroll">
+                <div class="icon">
+                    <img src="https://img.icons8.com/color/64/000000/artificial-intelligence.png" alt="AI Icon"/>
+                </div>
+                <h3>3. Convolutional Neural Networks (CNN)</h3>
+                <p>Our core classification engine uses state-of-the-art CNN architectures (like ResNet, EfficientNet) to extract intricate features from images, identifying textures, shapes, and patterns unique to each waste material.</p>
+            </div>
+           <div class="step-card animate-on-scroll">
+    <div class="icon">
+        <img src="https://img.icons8.com/ios-filled/64/artificial-intelligence.png" alt="AI Training Icon"/>
+    </div>
+    <h3>4. Model Training & Validation</h3>
+    <p>The CNN is trained on our prepared dataset. We use advanced optimization techniques and rigorous cross-validation to ensure high accuracy and prevent overfitting, guaranteeing reliable predictions on new images.</p>
+</div>
+
+            <div class="step-card animate-on-scroll">
+                <div class="icon">
+                    <img src="https://img.icons8.com/color/64/000000/cloud.png" alt="Cloud Icon"/>
+                </div>
+                <h3>5. Scalable Deployment</h3>
+                <p>The trained model is optimized for efficient inference and deployed on a scalable cloud infrastructure, allowing for rapid processing of user uploads and instant classification results.</p>
+            </div>
+          <div class="step-card animate-on-scroll">
+    <div class="icon">
+        <img src="https://img.icons8.com/fluency/64/improvement.png" alt="Improvement Icon"/>
+    </div>
+    <h3>6. Continuous Improvement</h3>
+    <p>We regularly monitor model performance, analyze misclassifications, and retrain our models with new data, ensuring WasteSense AI continually improves its accuracy and expands its recognition capabilities.</p>
+</div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CSS for this page, with the new header style included -->
+<style>
+/* Page-specific hero section, matching about.html */
+.about-hero {
+    background: linear-gradient(135deg, #1abc9c, #16a085);
+    color: white;
+    padding: 120px 0 80px;
+    text-align: center;
+}
+.about-hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 0.5rem;
+    color: white;
+}
+.about-hero p {
+    font-size: 1.25rem;
+    max-width: 700px;
+    margin: 0 auto;
+    opacity: 0.9;
+}
+
+/* Common Section Styles */
+.section-padding {
+    padding: 6rem 0;
+}
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 4rem;
+    position: relative;
+}
+.section-title::after, .section-subtitle::after {
+    content: '';
+    width: 60px;
+    height: 4px;
+    background-color: var(--primary-color);
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: -15px;
+    border-radius: 2px;
+}
+.section-subtitle {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    position: relative;
+    padding-bottom: 25px;
+}
+.section-subtitle::after {
+    left: 0;
+    transform: none;
+}
+.content-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    align-items: center;
+}
+@media (min-width: 992px) {
+    .content-wrapper {
+        flex-direction: row;
+        gap: 5rem;
+    }
+    .content-wrapper .text-content,
+    .content-wrapper .image-section {
+        flex: 1;
+    }
+}
+.image-section img {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    transition: transform 0.4s ease;
+}
+.image-section img:hover {
+    transform: scale(1.03);
+}
+
+/* Steps Grid */
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+.step-card {
+    background-color: var(--white);
+    border-radius: 12px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.step-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+.step-card .icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 80px;
+    height: 80px;
+    background-color: var(--secondary-color);
+    border-radius: 50%;
+    margin: 0 auto 1.5rem;
+}
+.step-card .icon img {
+    height: 50px;
+}
+.step-card h3 {
+    color: var(--primary-color);
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+}
+.step-card p {
+    color: #555;
+    font-size: 0.95rem;
+}
+
+/* Animations (consistent with previous designs) */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.animate-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.animate-hero-text {
+    animation: fadeInUp 0.8s ease-out forwards;
+    opacity: 0;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+
+<!-- JavaScript for scroll-based animations -->
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        // Observer for scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.animate-on-scroll').forEach(element => {
+            observer.observe(element);
+        });
+
+        // Hero text animation
+        const heroTextElements = document.querySelectorAll('.animate-hero-text');
+        if (heroTextElements.length > 0) {
+            heroTextElements.forEach((el, index) => {
+                el.style.animationDelay = `${index * 0.2}s`;
+                el.classList.add('animate-fadeInUp');
+            });
+        }
+    });
+</script>
+
+{% endblock body %}

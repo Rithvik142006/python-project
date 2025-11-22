@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>WasteSense AI - Home</title>
+ <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+ <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<style>
+ /* Base styles with Tailwind's utility-first approach */
+ body {
+ font-family: 'Inter', sans-serif;
+ background-color: #F9FAFB; /* Corresponds to bg-gray-50 */
+ color: #2D3748; /* Corresponds to text-gray-800 */
+ }
+
+
+ /* Define a consistent color palette using CSS variables */
+ :root {
+ --primary-color: #00A388;
+ --secondary-color: #FFD260;
+ --accent-color: #2C7A7B;
+ --text-color: #333333;
+ --light-bg-color: #F5F7F8;
+ --dark-bg-color: #1A202C;
+ --white: #ffffff;
+ --font-main: 'Roboto', sans-serif;
+ --font-heading: 'Montserrat', sans-serif;
+ }
+
+
+ /* Re-mapping Tailwind's colors to our variables for consistency */
+ .bg-primary { background-color: var(--primary-color); }
+ .text-primary { color: var(--primary-color); }
+ .bg-secondary { background-color: var(--secondary-color); }
+ .text-secondary { color: var(--secondary-color); }
+ 
+ /* Navbar styles to match the original */
+ .navbar {
+ background-color: var(--white);
+ box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+ padding-top: 1rem;
+ padding-bottom: 1rem;
+ position: sticky;
+ top: 0;
+ z-index: 50;
+ }
+ .navbar h1 {
+ font-size: 1.25rem;
+ line-height: 1.75rem;
+ font-weight: 700;
+ color: #1A202C;
+ }
+ .navbar .logo-part {
+ color: var(--primary-color);
+ }
+ .navbar ul {
+ display: flex;
+ column-gap: 1rem;
+ list-style: none;
+ margin: 0;
+ padding: 0;
+ color: #4B5563;
+ font-weight: 500;
+ }
+ .navbar a:hover {
+ color: var(--primary-color);
+ transition-property: color;
+ transition-duration: 300ms;
+ }
+
+
+ /* Animations */
+ @keyframes fadeInOnScroll {
+ from { opacity: 0; transform: translateY(20px); }
+ to { opacity: 1; transform: translateY(0); }
+ }
+ .fade-in-on-scroll {
+ animation: fadeInOnScroll 1s ease-out forwards;
+ opacity: 0;
+ }
+ @keyframes slideInLeftOnScroll {
+ from { opacity: 0; transform: translateX(-50px); }
+ to { opacity: 1; transform: translateX(0); }
+ }
+ .slide-in-left-on-scroll {
+ animation: slideInLeftOnScroll 1s ease-out forwards;
+ opacity: 0;
+ }
+ @keyframes slideInRightOnScroll {
+ from { opacity: 0; transform: translateX(50px); }
+ to { opacity: 1; transform: translateX(0); }
+ }
+ .slide-in-right-on-scroll {
+ animation: slideInRightOnScroll 1s ease-out forwards;
+ opacity: 0;
+ }
+ @keyframes popInOnScroll {
+ from { transform: scale(0.9) translateY(20px); opacity: 0; }
+ to { transform: scale(1) translateY(0); opacity: 1; }
+ }
+ .pop-in-on-scroll {
+ animation: popInOnScroll 0.8s ease-out forwards;
+ opacity: 0;
+ }
+
+
+ /* General Typography & Layout */
+ body {
+ font-family: var(--font-main);
+ color: var(--text-color);
+ line-height: 1.6;
+ margin: 0;
+ background-color: var(--white);
+ }
+
+
+ h1, h2, h3 {
+ font-family: var(--font-heading);
+ color: var(--text-color);
+ line-height: 1.2;
+ font-weight: 700;
+ }
+
+
+ .container {
+ max-width: 1100px;
+ margin: 0 auto;
+ padding: 0 20px;
+ }
+ 
+ /* Utility Classes */
+ .section-padding {
+ padding: 80px 0;
+ }
+
+
+ .btn {
+ display: inline-block;
+ padding: 12px 28px;
+ font-weight: 700;
+ text-decoration: none;
+ border-radius: 50px;
+ transition: all 0.3s ease;
+ text-align: center;
+ border: 2px solid transparent;
+ }
+
+
+ .btn.primary {
+ background-color: var(--primary-color);
+ color: var(--white);
+ border-color: var(--primary-color);
+ }
+
+
+ .btn.primary:hover {
+ background-color: var(--accent-color);
+ border-color: var(--accent-color);
+ transform: translateY(-2px);
+ box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+ }
+
+
+ .btn.outline {
+ background-color: transparent;
+ color: var(--primary-color);
+ border-color: var(--primary-color);
+ }
+
+
+ .btn.outline:hover {
+ background-color: var(--primary-color);
+ color: var(--white);
+ }
+
+
+ /* Navbar */
+ .navbar {
+ background-color: var(--white);
+ box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+ padding: 15px 0;
+ position: sticky;
+ top: 0;
+ z-index: 1000;
+ }
+
+
+ .navbar .container {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ }
+
+
+ .navbar h1 {
+ font-size: 28px;
+ margin: 0;
+ color: var(--dark-bg-color);
+ }
+
+
+ .navbar .logo-part {
+ color: var(--primary-color);
+ }
+
+
+ .navbar ul {
+ list-style: none;
+ margin: 0;
+ padding: 0;
+ display: flex;
+ gap: 25px;
+ }
+
+
+ .navbar a {
+ text-decoration: none;
+ color: var(--text-color);
+ font-weight: 500;
+ transition: color 0.3s ease;
+ }
+ 
+ .navbar a:hover {
+ color: var(--primary-color);
+ }
+
+
+ /* Hero Section */
+ .hero {
+ background-color: var(--light-bg-color);
+ padding: 100px 0;
+ text-align: center;
+ }
+ 
+ .hero-content {
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ }
+
+
+ .hero h2 {
+ font-size: 48px;
+ font-weight: 700;
+ color: var(--primary-color);
+ margin-bottom: 15px;
+ max-width: 800px;
+ }
+
+
+ .hero p {
+ font-size: 18px;
+ max-width: 600px;
+ margin-bottom: 30px;
+ }
+
+
+ .hero .btn {
+ padding: 15px 40px;
+ font-size: 18px;
+ }
+
+
+ .hero-image {
+ max-width: 100%;
+ height: auto;
+ border-radius: 12px;
+ margin-top: 40px;
+ box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+ transition: transform 0.4s ease, box-shadow 0.4s ease;
+ }
+
+
+ .hero-image:hover {
+ transform: translateY(-5px);
+ box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+ }
+
+
+ /* Home About Section */
+ #home-about .text-content {
+ max-width: 800px;
+ margin: 0 auto;
+ text-align: center;
+ }
+ 
+ #home-about h2, #home-how-it-works h2 {
+ font-size: 36px;
+ text-align: center;
+ margin-bottom: 50px;
+ }
+
+
+ #home-about p strong {
+ color: var(--primary-color);
+ }
+
+
+ /* How It Works Section */
+ #home-how-it-works {
+ background-color: var(--light-bg-color);
+ }
+
+
+ .steps-grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+ gap: 40px;
+ text-align: center;
+ }
+ 
+ .step-item {
+ background-color: var(--white);
+ padding: 40px;
+ border-radius: 12px;
+ box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+ transition: transform 0.3s ease, box-shadow 0.3s ease;
+ }
+
+
+ .step-item:hover {
+ transform: translateY(-5px);
+ box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+ }
+
+
+ .step-item .icon {
+ font-size: 40px;
+ background-color: var(--secondary-color);
+ border-radius: 50%;
+ display: inline-flex;
+ width: 80px;
+ height: 80px;
+ align-items: center;
+ justify-content: center;
+ margin-bottom: 20px;
+ box-shadow: 0 0 15px rgba(255, 210, 96, 0.4);
+ }
+
+
+ .step-item h3 {
+ font-size: 24px;
+ margin-bottom: 10px;
+ }
+
+
+ /* CTA Section */
+ .cta-section {
+ background-color: var(--primary-color);
+ color: var(--white);
+ text-align: center;
+ padding: 80px 20px;
+ border-radius: 12px;
+ margin: 50px 0;
+ }
+
+
+ .cta-section h2 {
+ color: var(--white);
+ font-size: 36px;
+ margin-bottom: 15px;
+ }
+
+
+ .cta-section p {
+ font-size: 18px;
+ margin-bottom: 30px;
+ }
+
+
+ .cta-section .btn {
+ background-color: var(--secondary-color);
+ color: var(--dark-bg-color);
+ }
+ 
+ .cta-section .btn:hover {
+ background-color: var(--white);
+ color: var(--primary-color);
+ transform: translateY(-2px);
+ }
+
+
+ /* Footer */
+ .footer {
+ background-color: var(--dark-bg-color);
+ color: var(--white);
+ text-align: center;
+ padding: 30px 0;
+ font-size: 14px;
+ }
+ 
+ .footer .logo-part {
+ color: var(--primary-color);
+ }
+
+
+ /* Animations from original code */
+ @keyframes fadeInOnScroll {
+ from { opacity: 0; transform: translateY(20px); }
+ to { opacity: 1; transform: translateY(0); }
+ }
+ .fade-in-on-scroll {
+ animation: fadeInOnScroll 1s ease-out forwards;
+ opacity: 0;
+ }
+ @keyframes slideInLeftOnScroll {
+ from { opacity: 0; transform: translateX(-50px); }
+ to { opacity: 1; transform: translateX(0); }
+ }
+ .slide-in-left-on-scroll {
+ animation: slideInLeftOnScroll 1s ease-out forwards;
+ opacity: 0;
+ }
+ @keyframes popInOnScroll {
+ from { transform: scale(0.9) translateY(20px); opacity: 0; }
+ to { transform: scale(1) translateY(0); opacity: 1; }
+ }
+ .pop-in-on-scroll {
+ animation: popInOnScroll 0.8s ease-out forwards;
+ opacity: 0;
+ }
+
+
+ /* ------------------------------------- */
+ /* ---------- About Page Styles -------- */
+ /* ------------------------------------- */
+
+
+ /* About Hero Section */
+ .about-hero {
+ background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+ color: var(--white);
+ padding: 120px 0;
+ text-align: center;
+ }
+
+
+ .about-hero h2 {
+ font-size: 56px;
+ color: var(--white);
+ margin-bottom: 20px;
+ }
+
+
+ .about-hero p {
+ font-size: 20px;
+ max-width: 800px;
+ margin: 0 auto;
+ }
+
+
+ /* Mission Section */
+ .mission-section {
+ background-color: var(--light-bg-color);
+ padding: 80px 0;
+ text-align: center;
+ }
+
+
+ .mission-section h2 {
+ font-size: 38px;
+ margin-bottom: 20px;
+ }
+
+
+ .mission-section p {
+ font-size: 18px;
+ max-width: 900px;
+ margin: 0 auto;
+ }
+
+
+ /* Team Section */
+ .team-section {
+ padding: 80px 0;
+ }
+
+
+ .team-section h2 {
+ font-size: 38px;
+ text-align: center;
+ margin-bottom: 50px;
+ }
+
+
+ .team-grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+ gap: 40px;
+ text-align: center;
+ }
+
+
+ .team-member {
+ background-color: var(--white);
+ padding: 30px;
+ border-radius: 12px;
+ box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+ transition: transform 0.3s ease, box-shadow 0.3s ease;
+ }
+
+
+ .team-member:hover {
+ transform: translateY(-5px);
+ box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+ }
+
+
+ .team-member img {
+ width: 150px;
+ height: 150px;
+ object-fit: cover;
+ border-radius: 50%;
+ border: 4px solid var(--primary-color);
+ margin-bottom: 20px;
+ }
+
+
+ .team-member h3 {
+ font-size: 22px;
+ margin-bottom: 5px;
+ color: var(--primary-color);
+ }
+
+
+ .team-member p {
+ font-size: 16px;
+ color: #6B7280;
+ }
+
+ /* Add this to your existing CSS file */
+
+.slide-up {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: slideUpAnimation 1s ease-out forwards;
+}
+
+.slide-up-image {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: slideUpImageAnimation 1.5s ease-out forwards;
+}
+
+@keyframes slideUpAnimation {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideUpImageAnimation {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+
+
+</head>
+<body>
+ <script>
+ {% with messages = get_flashed_messages(with_categories=true) %}
+ {% if messages %}
+ {% for category, message in messages %}
+ Swal.fire({
+ icon: "{{ 'success' if category == 'success' else 'error' if category == 'danger' else 'info' if category == 'info' else 'warning' }}",
+ title: "{{ message }}",
+ showConfirmButton: false,
+ timer: 2000
+ });
+ {% endfor %}
+ {% endif %}
+ {% endwith %}
+ </script>
+ <nav class="navbar">
+ <div class="container">
+ <h1>Waste<span class="logo-part">Sense</span> AI</h1>
+ <ul>
+ <li><a href="/">Home</a></li>
+ <li><a href="/about">About</a></li>
+
+ <li><a href="/predict">Classify</a></li>
+  <li><a href="/methodology">Methodology</a></li>
+
+ <li><a href="/logout">Logout</a></li>
+ </ul>
+ </div>
+ </nav>
+
+
+ {% block body %}{% endblock body %}
+
+
+ 
+ <footer class="footer">
+ <div class="container">
+ <p>&copy; 2025 Waste<span class="logo-part">Sense</span> AI. All rights reserved.</p>
+ </div>
+ </footer>
+
+
+ <script src="/static/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+{% extends "base.html" %}
+
+{% block body %}
+
+<!-- Hero/Header Section for About Page -->
+<header class="about-hero">
+    <div class="container text-center">
+        <h1 class="animate-hero-text">Our Story & Mission</h1>
+        <p class="animate-hero-text">A dedicated team passionate about leveraging AI for a positive ecological impact.</p>
+    </div>
+</header>
+
+<!-- Our Story Section - Two-Column Layout -->
+<section id="our-story" class="section-padding">
+    <div class="container content-wrapper">
+        <div class="image-section">
+            <img src="../static/bg.png" alt="Team working on recycling technology" class="animate-on-scroll img-story">
+        </div>
+        <div class="text-content">
+            <h2 class="section-subtitle animate-on-scroll">Our Vision</h2>
+            <p class="animate-on-scroll">At WasteSense AI, we envision a world where waste is minimized and resources are maximized. Our mission is to empower individuals and organizations with the <strong>tools to sort waste effectively</strong>, thereby reducing landfill burden and fostering a truly circular economy.</p>
+            <p class="animate-on-scroll">We believe that making recycling simpler and more accurate through technology is a key step towards a <strong>sustainable future</strong> for our planet.</p>
+            <h2 class="section-subtitle animate-on-scroll">Who We Are</h2>
+            <p class="animate-on-scroll">We are a dedicated team of <strong>machine learning engineers, environmental scientists, and software developers</strong> passionate about leveraging AI for positive ecological impact. Our diverse expertise allows us to build robust, intelligent systems that tackle real-world waste management challenges.</p>
+            <h2 class="section-subtitle animate-on-scroll">Our Technology</h2>
+            <p class="animate-on-scroll">The core of WasteSense AI is a cutting-edge <strong>Convolutional Neural Network (CNN)</strong>, trained on an extensive and diverse dataset of waste images. This model is continuously refined to achieve high accuracy in identifying various material types, including plastics, papers, metals, glass, and organics.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Core Values Section -->
+<section id="core-values" class="section-padding bg-light-bg">
+    <div class="container">
+        <h2 class="section-title animate-on-scroll">Our Core Values</h2>
+        <div class="values-grid">
+            <div class="value-card animate-on-scroll">
+                <div class="icon">🌍</div>
+                <h3>Sustainability</h3>
+                <p>Driving environmental responsibility through intelligent waste solutions.</p>
+            </div>
+            <div class="value-card animate-on-scroll">
+                <div class="icon">💡</div>
+                <h3>Innovation</h3>
+                <p>Continuously pushing AI boundaries for better waste classification.</p>
+            </div>
+            <div class="value-card animate-on-scroll">
+                <div class="icon">🎯</div>
+                <h3>Accuracy</h3>
+                <p>Ensuring reliable and precise identification of recyclable materials.</p>
+            </div>
+          
+        </div>
+    </div>
+</section>
+
+<!-- CSS for this page -->
+<style>
+/* Page-specific hero section */
+.about-hero {
+    background: linear-gradient(135deg, #1abc9c, #16a085);
+    color: white;
+    padding: 120px 0 80px;
+    text-align: center;
+}
+.about-hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 0.5rem;
+    color: white;
+}
+.about-hero p {
+    font-size: 1.25rem;
+    max-width: 700px;
+    margin: 0 auto;
+    opacity: 0.9;
+}
+
+/* Common Section Styles */
+.section-padding {
+    padding: 6rem 0;
+}
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 4rem;
+    position: relative;
+}
+.section-title::after, .section-subtitle::after {
+    content: '';
+    width: 60px;
+    height: 4px;
+    background-color: var(--primary-color);
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: -15px;
+    border-radius: 2px;
+}
+.section-subtitle {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    position: relative;
+    padding-bottom: 25px;
+}
+.section-subtitle::after {
+    left: 0;
+    transform: none;
+}
+.content-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    align-items: center;
+}
+@media (min-width: 992px) {
+    .content-wrapper {
+        flex-direction: row;
+        gap: 5rem;
+    }
+    .content-wrapper .text-content,
+    .content-wrapper .image-section {
+        flex: 1;
+    }
+}
+.image-section img {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    transition: transform 0.4s ease;
+}
+.image-section img:hover {
+    transform: scale(1.03);
+}
+
+/* Values Grid */
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    text-align: center;
+}
+.value-card {
+    background-color: var(--white);
+    border-radius: 12px;
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.value-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+.value-card .icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 80px;
+    height: 80px;
+    background-color: var(--secondary-color);
+    border-radius: 50%;
+    margin: 0 auto 1.5rem;
+}
+.value-card .icon img {
+    height: 50px;
+}
+.value-card h3 {
+    color: var(--primary-color);
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+}
+.value-card p {
+    color: #555;
+    font-size: 0.95rem;
+}
+
+/* Animations (consistent with previous designs) */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.animate-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.animate-hero-text {
+    animation: fadeInUp 0.8s ease-out forwards;
+    opacity: 0;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+
+<!-- JavaScript for scroll-based animations -->
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        // Observer for scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.animate-on-scroll').forEach(element => {
+            observer.observe(element);
+        });
+
+        // Hero text animation
+        const heroTextElements = document.querySelectorAll('.animate-hero-text');
+        if (heroTextElements.length > 0) {
+            heroTextElements.forEach((el, index) => {
+                el.style.animationDelay = `${index * 0.2}s`;
+                el.classList.add('animate-fadeInUp');
+            });
+        }
+    });
+</script>
+
+{% endblock body %}

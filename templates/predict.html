@@ -1,0 +1,347 @@
+{% extends "base.html" %}
+
+{% block body %}
+
+<header class="about-hero">
+    <div class="container text-center">
+        <h1 class="animate-hero-text">Identify Your Waste!</h1>
+        <p class="animate-hero-text" style="animation-delay: 0.3s;">Upload an image of a waste item below to get an instant AI-powered identification.</p>
+    </div>
+</header>
+
+<section id="predict-section" class="section-padding">
+    <div class="container">
+        <div class="predict-card animate-on-scroll">
+            <h2 class="section-subtitle text-center">Get Instant Results</h2>
+        <form id="uploadForm" action="/predict" method="post" enctype="multipart/form-data" class="upload-form">
+    <label for="image-upload" class="upload-label">
+        <span class="upload-text">Choose a file</span>
+        <span class="upload-icon">
+            <!-- Upload Icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                class="lucide lucide-upload">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" x2="12" y1="3" y2="15"/>
+            </svg>
+        </span>
+    </label>
+    <input type="file" id="image-upload" name="image" accept="image/*" required class="hidden-input">
+    <button type="submit" class="btn primary-btn mt-4">Get Prediction</button>
+</form>
+
+<!-- Preview uploaded image (from localStorage) -->
+<div id="previewContainer" class="text-center mt-4"></div>
+
+
+            {% if prediction %}
+            <div id="predictionResult" class="mt-8 text-center animate-on-scroll">
+                <h3 class="result-title">Prediction Results</h3>
+                <div class="result-items">
+                    <div class="result-item">
+                        <span class="emoji">🔍</span>
+                        <span class="label">Waste Type:</span>
+                        <span class="value">{{ prediction }}</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="emoji">✅</span>
+                        <span class="label">Confidence:</span>
+                        <span class="value">{{ confidence }}%</span>
+                    </div>
+                    {% if biodegradable_status %}
+                    <div class="result-item">
+                        <span class="emoji">🌱</span>
+                        <span class="label">Biodegradability:</span>
+                        <span class="value">{{ biodegradable_status }}</span>
+                    </div>
+                    {% endif %}
+                    {% if recycling_status %}
+                    <div class="result-item">
+                        <span class="emoji">♻️</span>
+                        <span class="label">Recyclability:</span>
+                        <span class="value">{{ recycling_status }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+                
+                {% if tips %}
+                <div class="tips-box mt-5 animate-on-scroll">
+                    <h4>Tips for this item:</h4>
+                    <p>{{ tips }}</p>
+                </div>
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<style>
+    /* Hero Styles */
+.about-hero {
+    background: linear-gradient(135deg, #1abc9c, #16a085);
+    color: white;
+    padding: 120px 0 80px;
+    text-align: center;
+}
+.about-hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 0.5rem;
+    color: white;
+}
+.about-hero p {
+    font-size: 1.25rem;
+    max-width: 700px;
+    margin: 0 auto;
+    opacity: 0.9;
+}
+
+/* Common Section Styles */
+.section-padding {
+    padding: 6rem 0;
+}
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 4rem;
+    position: relative;
+}
+.section-title::after, .section-subtitle::after {
+    content: '';
+    width: 60px;
+    height: 4px;
+    background-color: var(--primary-color);
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: -15px;
+    border-radius: 2px;
+}
+.section-subtitle {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    position: relative;
+    padding-bottom: 25px;
+}
+.section-subtitle::after {
+    left: 0;
+    transform: none;
+}
+
+/* Prediction Form Card */
+.predict-card {
+    background: var(--white);
+    padding: 3rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.section-subtitle.text-center {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+/* Upload Form Styling */
+.upload-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.upload-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 400px;
+    padding: 1.2rem;
+    border: 2px dashed #ddd;
+    border-radius: 12px;
+    font-size: 1.1em;
+    color: #666;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.upload-label:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    background-color: var(--light-bg-color);
+}
+
+.upload-label .upload-icon {
+    margin-left: 10px;
+}
+
+.hidden-input {
+    display: none;
+}
+
+.primary-btn {
+    padding: 0.8rem 2rem;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+/* Prediction Results */
+.result-title {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--primary-color);
+    position: relative;
+    display: inline-block;
+    padding-bottom: 5px;
+}
+.result-title::after {
+    content: '';
+    width: 100%;
+    height: 2px;
+    background-color: var(--primary-color);
+    position: absolute;
+    left: 0;
+    bottom: 0;
+}
+
+.result-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    text-align: left;
+}
+.result-item {
+    display: flex;
+    align-items: center;
+    font-size: 1.1em;
+}
+.result-item .emoji {
+    font-size: 1.4em;
+    margin-right: 10px;
+}
+.result-item .label {
+    color: #888;
+    font-weight: 500;
+}
+.result-item .value {
+    color: var(--secondary-color);
+    font-weight: bold;
+    margin-left: 5px;
+}
+
+.tips-box {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 12px;
+    border-left: 4px solid var(--primary-color);
+    text-align: left;
+}
+.tips-box h4 {
+    margin: 0 0 10px 0;
+    color: #333;
+    font-size: 1.2em;
+}
+
+.uploaded-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Animations (consistent with previous designs) */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.animate-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.animate-hero-text {
+    animation: fadeInUp 0.8s ease-out forwards;
+    opacity: 0;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+
+
+<!-- JavaScript for scroll-based animations -->
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        // Observer for scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.animate-on-scroll').forEach(element => {
+            observer.observe(element);
+        });
+
+        // Hero text animation
+        const heroTextElements = document.querySelectorAll('.animate-hero-text');
+        if (heroTextElements.length > 0) {
+            heroTextElements.forEach((el, index) => {
+                el.style.animationDelay = `${index * 0.2}s`;
+                el.classList.add('animate-fadeInUp');
+            });
+        }
+    });
+</script>
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const fileInput = document.getElementById("image-upload");
+        const previewContainer = document.getElementById("previewContainer");
+
+        // Load previously saved image from localStorage
+        const savedImage = localStorage.getItem("uploadedImage");
+        if (savedImage) {
+            previewContainer.innerHTML = `<img src="${savedImage}" style="width: 200px; height: 200px; object-fit: cover;"   class="uploaded-image" alt="Uploaded Preview">`;
+        }
+
+        // When a file is selected
+        fileInput.addEventListener("change", (event) => {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const base64Image = e.target.result;
+
+                    // Save to localStorage
+                    localStorage.setItem("uploadedImage", base64Image);
+
+                    // Show preview immediately
+                    previewContainer.innerHTML = `<img src="${base64Image}"   style="width: 200px; height: 200px; object-fit: cover;"  class="uploaded-image" alt="Uploaded Preview">`;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    });
+</script>
+
+{% endblock %}
